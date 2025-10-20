@@ -348,12 +348,12 @@ class DjangoDash:
 
 
     def get_asset_url(self, asset_name):
-        '''URL of an asset associated with this component
+        """URL of an asset associated with this component
 
         Use a placeholder and insert later
-        '''
-
-        return "assets/" + str(asset_name)
+        """
+        """TODO: Implement this function"""
+        pass
 
         #return self.as_dash_instance().get_asset_url(asset_name)
 
@@ -513,10 +513,6 @@ class WrappedDash(Dash):
         'Underlying flask application for stub implementation'
         return self._flask_app
 
-    def base_url(self):
-        'Base url of this component'
-        return self._base_pathname
-
     def app_context(self, *args, **kwargs):
         'Extract application context from underlying flask application'
         return self._flask_app.app_context(*args,
@@ -580,21 +576,6 @@ class WrappedDash(Dash):
         return super(WrappedDash, self).callback(fixed_outputs,
                                                  [self._fix_callback_item(x) for x in inputs],
                                                  [self._fix_callback_item(x) for x in state])
-
-    def clientside_callback(self, clientside_function, output, inputs=[], state=[]): # pylint: disable=dangerous-default-value
-        'Invoke callback, adjusting variable names as needed'
-
-        if isinstance(output, (list, tuple)):
-            fixed_outputs = [self._fix_callback_item(x) for x in output]
-            # Temporary check; can be removed once the library has been extended
-            raise NotImplementedError("django-plotly-dash cannot handle multiple callback outputs at present")
-        else:
-            fixed_outputs = self._fix_callback_item(output)
-
-        return super(WrappedDash, self).clientside_callback(clientside_function,
-                                                            fixed_outputs,
-                                                            [self._fix_callback_item(x) for x in inputs],
-                                                            [self._fix_callback_item(x) for x in state])
 
     def dispatch(self):
         'Perform dispatch, using request embedded within flask global state'
@@ -760,10 +741,6 @@ class WrappedDash(Dash):
         self._return_embedded.add_scripts(kwargs['scripts'])
 
         return kwargs['app_entry']
-
-    def set_embedded(self, embedded_holder=None):
-        'Set a handler for embedded references prior to evaluating a view function'
-        self._return_embedded = embedded_holder if embedded_holder else EmbeddedHolder()
 
     def exit_embedded(self):
         'Exit the embedded section after processing a view'
