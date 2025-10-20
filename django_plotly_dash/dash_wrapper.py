@@ -368,7 +368,10 @@ class PseudoFlask(Flask):
     # pylint: disable=unused-argument, missing-docstring
 
     def after_request(self, *args, **kwargs):
-        pass
+        """TODO: Implement this function"""
+        def decorator(f):
+            return f
+        return decorator
     def errorhandler(self, *args, **kwargs): # pylint: disable=no-self-use
         def eh_func(f):
             return args[0]
