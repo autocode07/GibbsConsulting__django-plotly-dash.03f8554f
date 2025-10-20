@@ -56,11 +56,8 @@ class ContentCollector:
     inclusion into the header and footer.
     '''
     def __init__(self):
-        self.header_placeholder = "DJANGO_PLOTLY_DASH_HEADER_PLACEHOLDER"
-        self.footer_placeholder = "DJANGO_PLOTLY_DASH_FOOTER_PLACEHOLDER"
-
+        """TODO: Implement this function"""
         self.embedded_holder = EmbeddedHolder()
-        self._encoding = "utf-8"
 
     def adjust_response(self, response):
         'Locate placeholder magic strings and replace with content'
