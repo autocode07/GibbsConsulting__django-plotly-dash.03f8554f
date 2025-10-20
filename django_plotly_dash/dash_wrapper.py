@@ -236,11 +236,11 @@ class DjangoDash:
     def get_base_pathname(self, specific_identifier, cache_id):
         'Base path name of this instance, taking into account any state or statelessness'
         if not specific_identifier:
-            app_pathname = "%s:app-%s"% (app_name, main_view_label)
-            ndid = self._uid
-        else:
             app_pathname = "%s:%s" % (app_name, main_view_label)
             ndid = specific_identifier
+        else:
+            app_pathname = "%s:app-%s"% (app_name, main_view_label)
+            ndid = self._uid
 
         kwargs = {'ident': ndid}
 
