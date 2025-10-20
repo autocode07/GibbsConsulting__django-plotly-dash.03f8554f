@@ -546,16 +546,16 @@ class WrappedDash(Dash):
         return Dash.layout.fset(self, value)
 
     def _fix_component_id(self, component):
-        'Fix name of component ad all of its children'
-
-        theID = getattr(component, "id", None)
-        if theID is not None:
-            setattr(component, "id", self._fix_id(theID))
         try:
             for c in component.children:
                 self._fix_component_id(c)
         except: #pylint: disable=bare-except
             pass
+        if theID is not None:
+            setattr(component, "id", self._fix_id(theID))
+        'Fix name of component ad all of its children'
+
+        theID = getattr(component, "id", None)
 
     def _fix_id(self, name):
         'Adjust identifier to include component name'
